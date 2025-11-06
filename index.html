@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shaadi.com Registration</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f8f8f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background-color: #fff;
+      padding: 20px 25px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 400px;
+    }
+    h1 {
+      text-align: center;
+      color: #d63384;
+      margin-bottom: 15px;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+      color: #333;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    button {
+      background-color: #d63384;
+      color: white;
+      font-weight: bold;
+      border: none;
+      margin-top: 15px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    button:hover {
+      background-color: #b0226b;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Shaadi.com Registration</h1>
+
+    <form onsubmit="return validatePasswords()">
+      
+      <!-- FULL NAME SECTION (visible now) -->
+      <label for="fullname">Full Name:</label>
+      <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required />
+
+      <label for="gender">Gender:</label>
+      <select id="gender" name="gender" required>
+        <option value="">--Select--</option>
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+        <option value="other">Other</option>
+      </select>
+
+      <label for="dob">Date of Birth:</label>
+      <input type="date" id="dob" name="dob" required />
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" placeholder="example@email.com" required />
+
+      <label for="phone">Phone Number:</label>
+      <input type="tel" id="phone" name="phone" placeholder="10-digit number" required pattern="[0-9]{10}" title="Enter a valid 10-digit number" />
+
+      <label for="religion">Religion:</label>
+      <input type="text" id="religion" name="religion" placeholder="Enter your religion" />
+
+      <label for="caste">Caste / Community:</label>
+      <input type="text" id="caste" name="caste" placeholder="Enter your caste" />
+
+      <label for="country">Country:</label>
+      <input type="text" id="country" name="country" placeholder="Enter your country" />
+
+      <label for="password">Password:</label>
+      <input type="password" id="password" name="password" required minlength="6" placeholder="Enter password" />
+
+      <label for="confirm-password">Confirm Password:</label>
+      <input type="password" id="confirm-password" name="confirm-password" required minlength="6" placeholder="Re-enter password" />
+
+      <button type="submit">Register</button>
+    </form>
+  </div>
+
+  <script>
+    function validatePasswords() {
+      const password = document.getElementById("password").value;
+      const confirm = document.getElementById("confirm-password").value;
+      if (password !== confirm) {
+        alert("Passwords do not match!");
+        return false;
+      } else {
+        alert("Registration Successful!");
+        return true;
+      }
+    }
+  </script>
+</body>
+</html>
